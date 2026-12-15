@@ -1,0 +1,48 @@
+name: Isolated delivery verification
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  writer:
+    if: github.repository == 'hanfang5057-byte/co-space-delivery-test' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+      issues: read
+      checks: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: 24
+      - run: node --test test/agent-delivery.test.ts
+      - name: Reconcile isolated repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COSPACE_DELIVERY: native
+        run: node scripts/agent/delivery-cli.mts apply
+      - name: Assert append, stale rejection and idempotent replay
+        run: node verify.mts
+  reader:
+    needs: writer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Require read-only credential rejection on an ordinary fast-forward
+        shell: bash
+        run: |
+          set -eu
+          git fetch origin refs/heads/cospace-delivery-state
+          old=$(git rev-parse FETCH_HEAD)
+          candidate=$(git -c user.name=pilot -c user.email=pilot@localhost commit-tree "$old^{tree}" -p "$old" -m "Isolated permissions probe")
+          if git push origin "$candidate:refs/heads/cospace-delivery-state" 2> "$RUNNER_TEMP/deny"; then
+            exit 1
+          fi
+          grep -Eiq '403|permission.*denied|write access.*not granted|GH013' "$RUNNER_TEMP/deny"
+          test "$(git ls-remote origin refs/heads/cospace-delivery-state | cut -f1)" = "$old"
