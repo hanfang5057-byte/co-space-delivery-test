@@ -7,23 +7,24 @@
       "failures": 0,
       "id": "cde4dbdbfeb28eec6cba11f02489f8c3255b06ac83518f97b81a48e8b8ec2737",
       "kind": "audit",
-      "owner": "",
-      "attempt": 0,
-      "until": 0,
+      "owner": "pilot",
+      "attempt": 1,
+      "until": 49574632256,
       "heartbeat": 0,
       "result": "",
       "evidence": ""
     }
   ],
   "requests": [
-    "[\"pilot\",\"one\",\"claim\",\"7bd962399b38c471cc14e44f73c574ae0076de97574511153f991bffef64b826\",0,\"\"]"
+    "[\"pilot\",\"one\",\"claim\",\"7bd962399b38c471cc14e44f73c574ae0076de97574511153f991bffef64b826\",0,\"\"]",
+    "[\"pilot\",\"49573732255\",\"claim\",\"cde4dbdbfeb28eec6cba11f02489f8c3255b06ac83518f97b81a48e8b8ec2737\",0,\"\"]"
   ],
   "summary": [
     {
       "pr": 49573732255,
       "revision": "fb66c1c86c41253406ee496e98148d5cf8ccdb9524962ef00613a64a79c1fa03",
       "phase": "verifying",
-      "reason": "worker_unavailable",
+      "reason": "claimed",
       "actor": "audit",
       "tasks": [
         {
@@ -32,9 +33,9 @@
           "failures": 0,
           "id": "cde4dbdbfeb28eec6cba11f02489f8c3255b06ac83518f97b81a48e8b8ec2737",
           "kind": "audit",
-          "owner": "",
-          "attempt": 0,
-          "until": 0,
+          "owner": "pilot",
+          "attempt": 1,
+          "until": 49574632256,
           "heartbeat": 0,
           "result": "",
           "evidence": ""
