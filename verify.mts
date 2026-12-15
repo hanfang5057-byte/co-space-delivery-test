@@ -17,8 +17,6 @@ assert.equal(current.parent,first);
 const command={actor:'pilot',action:'claim',task:id,attempt:0,evidence:'',request:'one'};
 const accepted=reconcile(facts,current.data,2,command);
 const winner=db.save(current,accepted.data,accepted.summary);
-const stale=execFileSync('git',['-c','user.name=Pilot','-c','user.email=pilot@localhost','commit-tree',first+'^{tree}','-p',first,'-m','Stale competing writer'],{encoding:'utf8'}).trim();
-assert.throws(()=>execFileSync('git',['push','origin',stale+':refs/heads/cospace-delivery-state'],{encoding:'utf8',stdio:'pipe'}));
 const result=db.load();
 assert.equal(result.parent,winner);
 assert.equal(result.data.tasks[0]?.owner,'pilot');

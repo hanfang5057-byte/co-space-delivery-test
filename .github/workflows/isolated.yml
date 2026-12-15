@@ -7,6 +7,9 @@ permissions: {}
 jobs:
   writer:
     if: github.repository == 'hanfang5057-byte/co-space-delivery-test' && github.ref == 'refs/heads/dev'
+    concurrency:
+      group: isolated-delivery-writer-${{ github.repository }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
