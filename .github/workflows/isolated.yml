@@ -39,7 +39,11 @@ jobs:
           git config --local credential.helper '!f() { echo username=x-access-token; echo password="$DELIVERY_TOKEN"; }; f'
           node scripts/agent/delivery-cli.mts apply
       - name: Assert append, stale rejection and idempotent replay
-        run: node verify.mts
+        env:
+          DELIVERY_TOKEN: ${{ steps.writer.outputs.token }}
+        run: |
+          git config --local credential.helper '!f() { echo username=x-access-token; echo password="$DELIVERY_TOKEN"; }; f'
+          node verify.mts
   reader:
     needs: writer
     runs-on: ubuntu-latest
