@@ -1,24 +1,11 @@
 {
   "version": 1,
-  "tasks": [
-    {
-      "pr": 1,
-      "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "failures": 0,
-      "id": "7bd962399b38c471cc14e44f73c574ae0076de97574511153f991bffef64b826",
-      "kind": "audit",
-      "owner": "",
-      "attempt": 0,
-      "until": 0,
-      "heartbeat": 0,
-      "result": "",
-      "evidence": ""
-    }
-  ],
+  "tasks": [],
   "requests": [
     "[\"pilot\",\"one\",\"claim\",\"7bd962399b38c471cc14e44f73c574ae0076de97574511153f991bffef64b826\",0,\"\"]"
   ],
   "summary": {
-    "stale": true
+    "rows": [],
+    "unavailable": []
   }
 }
