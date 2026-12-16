@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           repository: hanfang5057-byte/co-space
-          ref: e394d5676531e6241b6e67c1d999e9366ea02ce2
+          ref: 5be579cff0fdc0d3f6779b47569b3830c929efd5
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
         with:
           node-version: 24
-      - run: node --test test/agent-delivery.test.ts test/agent-approval.test.ts test/agent-pr-guard.test.ts
+      - run: node --test test/agent-batch.test.ts test/agent-delivery.test.ts test/agent-approval.test.ts test/agent-pr-guard.test.ts
         working-directory: candidate
       - run: python3 ../replay.py
         working-directory: candidate
