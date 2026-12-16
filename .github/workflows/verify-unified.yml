@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           repository: hanfang5057-byte/co-space
-          ref: 5be579cff0fdc0d3f6779b47569b3830c929efd5
+          ref: b4bb259012748acf8e3e1f52076e982c5c7b8718
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
@@ -27,9 +27,39 @@ jobs:
           node-version: 24
       - run: node --test test/agent-batch.test.ts test/agent-delivery.test.ts test/agent-approval.test.ts test/agent-pr-guard.test.ts
         working-directory: candidate
+      - run: node scripts/agent/delivery-cli.mts preflight | grep 'Waiting for explicit adoption'
+        working-directory: candidate
       - run: python3 ../replay.py
         working-directory: candidate
       - run: node scripts/agent/delivery-cli.mts preview
         working-directory: candidate
         env:
           GH_TOKEN: ${{ github.token }}
+
+  approved-replay:
+    needs: verify
+    environment: agent-human-approval
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: hanfang5057-byte/co-space
+          ref: b4bb259012748acf8e3e1f52076e982c5c7b8718
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: 24
+      - name: Replay the current run's actual approval on a temporary Git remote
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export DECISIONS="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals")"
+          python3 ../replay.py
